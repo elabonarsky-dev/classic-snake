@@ -1,4 +1,4 @@
-import {Component, ElementRef, HostListener, OnInit, ViewChild} from '@angular/core';
+import { Component, ElementRef, HostListener, OnInit, ViewChild } from '@angular/core';
 
 @Component({
   selector: 'snake-wrapper',
@@ -6,8 +6,8 @@ import {Component, ElementRef, HostListener, OnInit, ViewChild} from '@angular/c
   styleUrls: ['./snake-wrapper.component.scss']
 })
 export class SnakeWrapperComponent implements OnInit {
-  private h: number = 400;
-  private w: number = 400;
+  public h: number = 400;
+  public w: number = 400;
   private snakeColor: string = '#fff';
   private bgColor: string = '#333';
   private foodColor: string = '#45f043';
@@ -73,7 +73,7 @@ export class SnakeWrapperComponent implements OnInit {
   initSnake(x: number, y: number): Snake {
     const snake = new Snake(x, y);
     snake.addNode(x + this.size, y);
-    snake.addNode(x + (this.size * 2), y);
+    snake.addNode(x + this.size * 2, y);
     return snake;
   }
 
@@ -115,7 +115,7 @@ export class SnakeWrapperComponent implements OnInit {
   getRandFoodLocation(max) {
     let temp;
     temp = Math.floor(Math.random() * max);
-    temp = temp - (temp % 10);
+    temp = temp - temp % 10;
 
     return temp;
   }
@@ -124,7 +124,7 @@ export class SnakeWrapperComponent implements OnInit {
     this.testMoveDirection();
     this.mySnake.move(this.allFood);
     if (this.testForFood() && this.noMoreFood()) {
-        this.levelUp();
+      this.levelUp();
     } else {
       this.mySnake.removeNode();
     }
@@ -134,24 +134,24 @@ export class SnakeWrapperComponent implements OnInit {
   }
 
   testMoveDirection() {
-    switch(this.nextMoveDirection) {
+    switch (this.nextMoveDirection) {
       case Direction.UP:
-        if(this.mySnake.direction === Direction.DOWN) {
+        if (this.mySnake.direction === Direction.DOWN) {
           return;
         }
         break;
       case Direction.RIGHT:
-        if(this.mySnake.direction === Direction.LEFT) {
+        if (this.mySnake.direction === Direction.LEFT) {
           return;
         }
         break;
       case Direction.LEFT:
-        if(this.mySnake.direction === Direction.RIGHT) {
+        if (this.mySnake.direction === Direction.RIGHT) {
           return;
         }
         break;
       case Direction.DOWN:
-        if(this.mySnake.direction === Direction.UP) {
+        if (this.mySnake.direction === Direction.UP) {
           return;
         }
         break;
@@ -161,7 +161,7 @@ export class SnakeWrapperComponent implements OnInit {
 
   testForFood() {
     const foodToEat = this.allFood.find(foodItem => this.cellOverlap(foodItem, this.mySnake.head));
-    if(foodToEat !== undefined) {
+    if (foodToEat !== undefined) {
       foodToEat.eat();
       return true;
     }
@@ -169,7 +169,7 @@ export class SnakeWrapperComponent implements OnInit {
   }
 
   cellOverlap(item1, item2) {
-    return (item1.x === item2.x) && (item1.y === item2.y);
+    return item1.x === item2.x && item1.y === item2.y;
   }
 
   noMoreFood() {
@@ -181,8 +181,12 @@ export class SnakeWrapperComponent implements OnInit {
   }
 
   testForWall() {
-    if (this.mySnake.head.x >= this.w || this.mySnake.head.x < 0 ||
-      this.mySnake.head.y >= this.h || this.mySnake.head.y < 0) {
+    if (
+      this.mySnake.head.x >= this.w ||
+      this.mySnake.head.x < 0 ||
+      this.mySnake.head.y >= this.h ||
+      this.mySnake.head.y < 0
+    ) {
       return true;
     } else {
       return false;
@@ -321,4 +325,4 @@ const ArrowKeys = {
   RIGHT: 39,
   DOWN: 40,
   LEFT: 37
-}
+};
